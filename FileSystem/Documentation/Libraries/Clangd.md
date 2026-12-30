@@ -1,7 +1,7 @@
 # clangd
 
 [clangd](https://clangd.llvm.org) knows C and C++ like a compiler: an editor asks it for completions, errors, definitions and descriptions. It is version 23.1.8, a part of LLVM. It is in
-`\Development\Compilers\clang\bin`, not in `\Apps`, because an editor starts it, not a person.
+`\Apps\VisualDev\Development\Compilers\clang\bin`, where an editor starts it, not a person. The setup of Visual Dev installs it.
 [Visual Dev](../Guide/VisualDev.md#completing-code) does.
 
 It compiles nothing. The compilers of TediOS are [`gcc`](GCC.md) and [`tcc`](TinyCC.md).
@@ -14,17 +14,17 @@ It has 2,521 source files, more than all the rest of TediOS, so no `Build.bat` b
 Source\Apps\Clangd\Build.bat
 ```
 
-After that, only what has changed is compiled. `BuildEverything.bat` keeps the `Clangd.bxe` that is there, and puts it on the images. Without one, the images are made
-without it.
+After that, only what has changed is compiled. The `Build.bat` of `TediOS-VisualDev` runs it, and packages `Clangd.bxe` into the setup of Visual Dev. It is not on the
+images.
 
 Like every application, it only starts with the versions of the libraries that it was linked with. When a header of the API or of [Newlib](Newlib.md) has changed,
-`BuildEverything.bat` builds it again by itself after the rest, so the images never have one that can not start. Most of that is then only linking.
+build the setup of Visual Dev again. Most of that is then only linking.
 
 | Measured | Time |
 |---|---|
 | On a PC with 22 threads, the first time | 30 minutes |
 | The same, when one file has changed. Most of it is linking | 26 s |
-| `BuildEverything.bat`, when only the libraries have changed | 18 s more |
+| When only the libraries have changed | 18 s |
 | In TediOS, in a virtual machine with 16 CPUs and 24 GB. All libraries too, with those of GCC | 47 minutes |
 
 In TediOS it needs 2 GB on the disk, with the source. One process compiles on each CPU and needs up to 1 GB, so with less memory, use fewer CPUs.
@@ -64,10 +64,10 @@ with a `main()`:
 -nostdinc++
 -D_GNU_SOURCE
 -D__TediOS__
--isystemC:/Development/Includes/c++
--isystemC:/Development/Includes/c++/x86_64-tedios
--isystemC:/Development/Includes/Newlib
--isystemC:/Development/Includes
+-isystemC:/Apps/VisualDev/Development/Includes/c++
+-isystemC:/Apps/VisualDev/Development/Includes/c++/x86_64-tedios
+-isystemC:/Apps/VisualDev/Development/Includes/Newlib
+-isystemC:/Apps/VisualDev/Development/Includes
 ```
 
 An editor can also send the command of each file, like Visual Dev does with those of its projects: `workspace/didChangeConfiguration`, with
