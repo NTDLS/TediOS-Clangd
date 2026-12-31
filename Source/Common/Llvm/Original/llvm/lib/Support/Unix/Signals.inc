@@ -52,7 +52,7 @@
 #endif
 #include <signal.h>
 #include <sys/stat.h>
-#if !defined(__TediOS__)
+#if !defined(__TightOS__)
 #include <dlfcn.h>
 #endif
 #if HAVE_MACH_MACH_H

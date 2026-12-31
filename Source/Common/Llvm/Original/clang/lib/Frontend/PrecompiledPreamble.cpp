@@ -41,9 +41,9 @@ using namespace clang;
 namespace {
 
 StringRef getInMemoryPreamblePath() {
-#if defined(LLVM_ON_UNIX) && !defined(__TediOS__)
+#if defined(LLVM_ON_UNIX) && !defined(__TightOS__)
   return "/__clang_tmp/___clang_inmemory_preamble___";
-#elif defined(_WIN32) || defined(__TediOS__)
+#elif defined(_WIN32) || defined(__TightOS__)
   return "C:\\__clang_tmp\\___clang_inmemory_preamble___";
 #else
 #warning "Unknown platform. Defaulting to UNIX-style paths for in-memory PCHs"

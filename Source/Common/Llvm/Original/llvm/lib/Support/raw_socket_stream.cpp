@@ -11,7 +11,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-#if !defined(__TediOS__) // It has no sockets with a path.
+#if !defined(__TightOS__) // It has no sockets with a path.
 #include "llvm/Support/raw_socket_stream.h"
 #include "llvm/Config/config.h"
 #include "llvm/Support/Error.h"
@@ -383,4 +383,4 @@ ssize_t raw_socket_stream::read(char *Ptr, size_t Size,
   }
   return raw_fd_stream::read(Ptr, Size);
 }
-#endif // __TediOS__
+#endif // __TightOS__

@@ -4,17 +4,17 @@
 `\Apps\VisualDev\Development\Compilers\clang\bin`, where an editor starts it, not a person. The setup of Visual Dev installs it.
 [Visual Dev](../Guide/VisualDev.md#completing-code) does.
 
-It compiles nothing. The compilers of TediOS are [`gcc`](GCC.md) and [`tcc`](TinyCC.md).
+It compiles nothing. The compilers of TightOS are [`gcc`](GCC.md) and [`tcc`](TinyCC.md).
 
 ## Building it
 
-It has 2,521 source files, more than all the rest of TediOS, so no `Build.bat` but its own builds it. It is in the repository `TediOS-Clangd`, and builds on the PC and in TediOS:
+It has 2,521 source files, more than all the rest of TightOS, so no `Build.bat` but its own builds it. It is in the repository `TightOS-Clangd`, and builds on the PC and in TightOS:
 
 ```bat
 Source\Apps\Clangd\Build.bat
 ```
 
-After that, only what has changed is compiled. The `Build.bat` of `TediOS-VisualDev` runs it, and packages `Clangd.bxe` into the setup of Visual Dev. It is not on the
+After that, only what has changed is compiled. The `Build.bat` of `TightOS-VisualDev` runs it, and packages `Clangd.bxe` into the setup of Visual Dev. It is not on the
 images.
 
 Like every application, it only starts with the versions of the libraries that it was linked with. When a header of the API or of [Newlib](Newlib.md) has changed,
@@ -25,12 +25,12 @@ build the setup of Visual Dev again. Most of that is then only linking.
 | On a PC with 22 threads, the first time | 30 minutes |
 | The same, when one file has changed. Most of it is linking | 26 s |
 | When only the libraries have changed | 18 s |
-| In TediOS, in a virtual machine with 16 CPUs and 24 GB. All libraries too, with those of GCC | 47 minutes |
+| In TightOS, in a virtual machine with 16 CPUs and 24 GB. All libraries too, with those of GCC | 47 minutes |
 
-In TediOS it needs 2 GB on the disk, with the source. One process compiles on each CPU and needs up to 1 GB, so with less memory, use fewer CPUs.
+In TightOS it needs 2 GB on the disk, with the source. One process compiles on each CPU and needs up to 1 GB, so with less memory, use fewer CPUs.
 
-Of the 2,498 object files of the library, 2,495 are the same in TediOS and on the PC, byte for byte. The other three have other instructions for the same thing, because
-the compiler of the PC is a 32-bit application. GCC 15.2 as a 64-bit application gives the same machine code on the PC as in TediOS.
+Of the 2,498 object files of the library, 2,495 are the same in TightOS and on the PC, byte for byte. The other three have other instructions for the same thing, because
+the compiler of the PC is a 32-bit application. GCC 15.2 as a 64-bit application gives the same machine code on the PC as in TightOS.
 
 ## Talking to it
 
@@ -63,9 +63,9 @@ with a `main()`:
 -std=gnu++17
 -nostdinc++
 -D_GNU_SOURCE
--D__TediOS__
+-D__TightOS__
 -isystemC:/Apps/VisualDev/Development/Includes/c++
--isystemC:/Apps/VisualDev/Development/Includes/c++/x86_64-tedios
+-isystemC:/Apps/VisualDev/Development/Includes/c++/x86_64-tightos
 -isystemC:/Apps/VisualDev/Development/Includes/Newlib
 -isystemC:/Apps/VisualDev/Development/Includes
 ```
@@ -73,9 +73,9 @@ with a `main()`:
 An editor can also send the command of each file, like Visual Dev does with those of its projects: `workspace/didChangeConfiguration`, with
 `compilationDatabaseChanges` in the `settings`. Its paths have `/`.
 
-For one of `Source\Apps`, use `-std=gnu++98` and `-ffreestanding` too, as in `Source\Common\Toolchain.bat` of `TediOS-System`.
+For one of `Source\Apps`, use `-std=gnu++98` and `-ffreestanding` too, as in `Source\Common\Toolchain.bat` of `TightOS-System`.
 
-## What is different in TediOS
+## What is different in TightOS
 
 - Paths are like those of Windows, `C:\Apps`, and capitals do not matter in the names of files.
 - There is no index on a server, and no other processors than x86.

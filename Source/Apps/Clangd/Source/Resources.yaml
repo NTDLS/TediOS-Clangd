@@ -4,4 +4,4 @@ version:
   name: "Clangd"
   publisher: "NetworkDLS"
   description: "Helps an editor with C and C++."
-  url: "https://github.com/NTDLS/TediOS-Clangd"
+  url: "https://github.com/NTDLS/TightOS-Clangd"

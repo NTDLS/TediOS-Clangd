@@ -29,7 +29,7 @@ user-cpp-option -fno-exceptions
 user-cpp-option -fno-rtti
 user-cpp-option -fvisibility-inlines-hidden
 
-# Without it, the linker on the PC fails with "failed to convert GOTPCREL relocation". That of TediOS does not, see Binutils/README.txt.
+# Without it, the linker on the PC fails with "failed to convert GOTPCREL relocation". That of TightOS does not, see Binutils/README.txt.
 option -Wa,-mrelax-relocations=no
 user-option -Wa,-mrelax-relocations=no
 

@@ -4,7 +4,7 @@
    return Locations;
  }
  
-+// TediOS: its headers have the comments of functions behind them. Text is from
++// TightOS: its headers have the comments of functions behind them. Text is from
 +// the name of the function to the comment. Not in a list of parameters or in a
 +// body that goes on.
 +static bool isFunctionComplete(StringRef Text) {
@@ -59,10 +59,10 @@
  
  StringRef getInMemoryPreamblePath() {
 -#if defined(LLVM_ON_UNIX)
-+#if defined(LLVM_ON_UNIX) && !defined(__TediOS__)
++#if defined(LLVM_ON_UNIX) && !defined(__TightOS__)
    return "/__clang_tmp/___clang_inmemory_preamble___";
 -#elif defined(_WIN32)
-+#elif defined(_WIN32) || defined(__TediOS__)
++#elif defined(_WIN32) || defined(__TightOS__)
    return "C:\\__clang_tmp\\___clang_inmemory_preamble___";
  #else
  #warning "Unknown platform. Defaulting to UNIX-style paths for in-memory PCHs"
@@ -73,7 +73,7 @@
  
  static bool CanPrefixSysroot(StringRef Path) {
 -#if defined(_WIN32)
-+#if defined(_WIN32) || defined(__TediOS__)
++#if defined(_WIN32) || defined(__TightOS__)
    return !Path.empty() && llvm::sys::path::is_separator(Path[0]);
  #else
    return llvm::sys::path::is_absolute(Path);
@@ -84,7 +84,7 @@
      SmallVector<StringRef, 16> Components(llvm::sys::path::begin(Name),
                                            llvm::sys::path::end(Name));
 -#if defined(_WIN32)
-+#if defined(_WIN32) || defined(__TediOS__)
++#if defined(_WIN32) || defined(__TightOS__)
      // -Wnonportable-include-path is designed to diagnose includes using
      // case even on systems with a case-insensitive file system.
      // On Windows, RealPathName always starts with an upper-case drive
@@ -107,7 +107,7 @@
  PathRef absoluteParent(PathRef Path) {
    assert(llvm::sys::path::is_absolute(Path));
 -#if defined(_WIN32)
-+#if defined(_WIN32) || defined(__TediOS__)
++#if defined(_WIN32) || defined(__TightOS__)
    // llvm::sys says "C:\" is absolute, and its parent is "C:" which is relative.
    // This unhelpful behavior seems to have been inherited from boost.
    if (llvm::sys::path::relative_path(Path).empty()) {
@@ -118,7 +118,7 @@
  
  /// Whether current platform treats paths case insensitively.
 -#if defined(_WIN32) || defined(__APPLE__)
-+#if defined(_WIN32) || defined(__APPLE__) || defined(__TediOS__)
++#if defined(_WIN32) || defined(__APPLE__) || defined(__TightOS__)
  #define CLANGD_PATH_CASE_INSENSITIVE
  #endif
  
@@ -129,7 +129,7 @@
    if (S != Style::native)
      return false;
 -#if defined(_WIN32)
-+#if defined(_WIN32) || defined(__TediOS__) // C:\Directory\File
++#if defined(_WIN32) || defined(__TightOS__) // C:\Directory\File
    return false;
  #else
    return true;
@@ -140,14 +140,14 @@
  
  #if defined(__NetBSD__) || defined(__DragonFly__) || defined(__GNU__) ||       \
 -    defined(__MVS__)
-+    defined(__MVS__) || defined(__TediOS__)
++    defined(__MVS__) || defined(__TightOS__)
  #define STATVFS_F_FLAG(vfs) (vfs).f_flag
  #else
  #define STATVFS_F_FLAG(vfs) (vfs).f_flags
  #endif
  
-+#if defined(__TediOS__)
-+// Of the API of TediOS: the whole path of this application.
++#if defined(__TightOS__)
++// Of the API of TightOS: the whole path of this application.
 +const char *GetApplicationPath(void);
 +#endif
 +
@@ -158,7 +158,7 @@
    // Fall back to the classical detection.
    if (getprogpath(exe_path, argv0))
      return exe_path;
-+#elif defined(__TediOS__)
++#elif defined(__TightOS__)
 +  return GetApplicationPath();
  #elif defined(__OpenBSD__) || defined(__HAIKU__)
    char exe_path[PATH_MAX];
@@ -167,7 +167,7 @@
  #elif defined(__EMSCRIPTEN__)
    // Emscripten doesn't currently support remote filesystem mounts.
    return true;
-+#elif defined(__TediOS__)
++#elif defined(__TightOS__)
 +  return true;
  #elif defined(__HAIKU__)
    // Haiku doesn't expose this information.
@@ -176,7 +176,7 @@
    if (getDarwinConfDir(ErasedOnReboot, Result))
      return;
  
-+#if defined(__TediOS__)
++#if defined(__TightOS__)
 +  // Each application has its own /tmp, so the others need the whole path.
 +  if (char *Full = ::realpath("/tmp", nullptr)) {
 +    Result.append(Full, Full + strlen(Full));
@@ -194,7 +194,7 @@
  #include <signal.h>
  #include <sys/resource.h>
  #include <sys/stat.h>
-+#if defined(__TediOS__)
++#if defined(__TightOS__)
 +#include <process.h>
 +#endif
  #if HAVE_UNISTD_H
@@ -204,11 +204,11 @@
      Envp = EnvVector.data();
    }
  
-+#if defined(__TediOS__)
++#if defined(__TightOS__)
 +  // There is no fork(), and spawnv() returns when the other process has exited.
 +  // Its exit code waits in the ProcessInfo for Wait().
 +  if (Env || DetachProcess || MemoryLimit || !Redirects.empty())
-+    return !MakeErrMsg(ErrMsg, "Not possible in TediOS", ENOTSUP);
++    return !MakeErrMsg(ErrMsg, "Not possible in TightOS", ENOTSUP);
 +  int ExitCode = spawnv(P_WAIT, Program.str().c_str(),
 +                        const_cast<char *const *>(Argv));
 +  if (ExitCode == -1)
@@ -223,7 +223,7 @@
    PI.Process = child;
  
    return true;
-+#endif // __TediOS__
++#endif // __TightOS__
  }
  
  namespace llvm {
@@ -232,7 +232,7 @@
  #if defined(_AIX)
  static pid_t(wait4)(pid_t pid, int *status, int options, struct rusage *usage);
 -#elif !defined(__Fuchsia__)
-+#elif !defined(__Fuchsia__) && !defined(__TediOS__)
++#elif !defined(__Fuchsia__) && !defined(__TightOS__)
  using ::wait4;
  #endif
  
@@ -240,7 +240,7 @@
  }
  #endif
  
-+#if defined(__TediOS__)
++#if defined(__TightOS__)
 +ProcessInfo llvm::sys::Wait(const ProcessInfo &PI, std::optional<unsigned>,
 +                            std::string *,
 +                            std::optional<ProcessStatistics> *ProcStat, bool) {
@@ -258,7 +258,7 @@
    }
    return WaitResult;
  }
-+#endif // __TediOS__
++#endif // __TightOS__
  
  std::error_code llvm::sys::ChangeStdinMode(fs::OpenFlags Flags) {
    if (!(Flags & fs::OF_Text))
@@ -268,7 +268,7 @@
  #endif
  #include <signal.h>
  #include <sys/stat.h>
-+#if !defined(__TediOS__)
++#if !defined(__TightOS__)
  #include <dlfcn.h>
 +#endif
  #if HAVE_MACH_MACH_H
@@ -280,7 +280,7 @@
  #include <sys/time.h>
  #include <time.h>
  
-+#if !defined(__TediOS__)
++#if !defined(__TightOS__)
  #include <dlfcn.h>
 +#endif
  
@@ -292,7 +292,7 @@
  //
  //===----------------------------------------------------------------------===//
  
-+#if !defined(__TediOS__) // It has no sockets with a path.
++#if !defined(__TightOS__) // It has no sockets with a path.
  #include "llvm/Support/raw_socket_stream.h"
  #include "llvm/Config/config.h"
  #include "llvm/Support/Error.h"
@@ -300,4 +300,4 @@
    }
    return raw_fd_stream::read(Ptr, Size);
  }
-+#endif // __TediOS__
++#endif // __TightOS__

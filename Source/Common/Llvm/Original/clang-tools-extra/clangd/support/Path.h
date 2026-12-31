@@ -14,7 +14,7 @@
 #include <string>
 
 /// Whether current platform treats paths case insensitively.
-#if defined(_WIN32) || defined(__APPLE__) || defined(__TediOS__)
+#if defined(_WIN32) || defined(__APPLE__) || defined(__TightOS__)
 #define CLANGD_PATH_CASE_INSENSITIVE
 #endif
 

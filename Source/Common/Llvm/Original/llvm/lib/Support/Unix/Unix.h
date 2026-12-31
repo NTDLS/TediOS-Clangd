@@ -38,7 +38,7 @@
 #include <sys/time.h>
 #include <time.h>
 
-#if !defined(__TediOS__)
+#if !defined(__TightOS__)
 #include <dlfcn.h>
 #endif
 

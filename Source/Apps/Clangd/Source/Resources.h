@@ -11,7 +11,7 @@
 #define TOS_APP_NAME	"Clangd"
 #define TOS_APP_COMPANY	"NetworkDLS"
 #define TOS_APP_DESCRIPTION	"Helps an editor with C and C++."
-#define TOS_APP_URL	"https://github.com/NTDLS/TediOS-Clangd"
+#define TOS_APP_URL	"https://github.com/NTDLS/TightOS-Clangd"
 
 //Only for the file that they are compiled into: a library can have others with the same names.
 namespace Resources __attribute__((visibility("hidden"))) {

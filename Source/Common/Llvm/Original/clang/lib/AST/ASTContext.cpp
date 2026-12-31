@@ -242,7 +242,7 @@ getLocsForCommentSearch(ASTContext::RawCommentLookupKey Key,
   return Locations;
 }
 
-// TediOS: its headers have the comments of functions behind them. Text is from
+// TightOS: its headers have the comments of functions behind them. Text is from
 // the name of the function to the comment. Not in a list of parameters or in a
 // body that goes on.
 static bool isFunctionComplete(StringRef Text) {

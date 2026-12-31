@@ -31,7 +31,7 @@
 #include <signal.h>
 #include <sys/resource.h>
 #include <sys/stat.h>
-#if defined(__TediOS__)
+#if defined(__TightOS__)
 #include <process.h>
 #endif
 #if HAVE_UNISTD_H
@@ -185,11 +185,11 @@ static bool Execute(ProcessInfo &PI, StringRef Program,
     Envp = EnvVector.data();
   }
 
-#if defined(__TediOS__)
+#if defined(__TightOS__)
   // There is no fork(), and spawnv() returns when the other process has exited.
   // Its exit code waits in the ProcessInfo for Wait().
   if (Env || DetachProcess || MemoryLimit || !Redirects.empty())
-    return !MakeErrMsg(ErrMsg, "Not possible in TediOS", ENOTSUP);
+    return !MakeErrMsg(ErrMsg, "Not possible in TightOS", ENOTSUP);
   int ExitCode = spawnv(P_WAIT, Program.str().c_str(),
                         const_cast<char *const *>(Argv));
   if (ExitCode == -1)
@@ -344,7 +344,7 @@ static bool Execute(ProcessInfo &PI, StringRef Program,
   PI.Process = child;
 
   return true;
-#endif // __TediOS__
+#endif // __TightOS__
 }
 
 namespace llvm {
@@ -352,7 +352,7 @@ namespace sys {
 
 #if defined(_AIX)
 static pid_t(wait4)(pid_t pid, int *status, int options, struct rusage *usage);
-#elif !defined(__Fuchsia__) && !defined(__TediOS__)
+#elif !defined(__Fuchsia__) && !defined(__TightOS__)
 using ::wait4;
 #endif
 
@@ -393,7 +393,7 @@ pid_t(llvm::sys::wait4)(pid_t pid, int *status, int options,
 }
 #endif
 
-#if defined(__TediOS__)
+#if defined(__TightOS__)
 ProcessInfo llvm::sys::Wait(const ProcessInfo &PI, std::optional<unsigned>,
                             std::string *,
                             std::optional<ProcessStatistics> *ProcStat, bool) {
@@ -527,7 +527,7 @@ ProcessInfo llvm::sys::Wait(const ProcessInfo &PI,
   }
   return WaitResult;
 }
-#endif // __TediOS__
+#endif // __TightOS__
 
 std::error_code llvm::sys::ChangeStdinMode(fs::OpenFlags Flags) {
   if (!(Flags & fs::OF_Text))

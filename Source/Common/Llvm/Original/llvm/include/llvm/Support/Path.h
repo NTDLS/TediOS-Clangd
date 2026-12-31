@@ -39,7 +39,7 @@ constexpr bool is_style_posix(Style S) {
     return true;
   if (S != Style::native)
     return false;
-#if defined(_WIN32) || defined(__TediOS__) // C:\Directory\File
+#if defined(_WIN32) || defined(__TightOS__) // C:\Directory\File
   return false;
 #else
   return true;

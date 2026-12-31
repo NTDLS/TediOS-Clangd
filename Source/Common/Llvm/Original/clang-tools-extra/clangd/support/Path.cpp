@@ -21,7 +21,7 @@ bool pathEqual(PathRef A, PathRef B) { return A == B; }
 
 PathRef absoluteParent(PathRef Path) {
   assert(llvm::sys::path::is_absolute(Path));
-#if defined(_WIN32) || defined(__TediOS__)
+#if defined(_WIN32) || defined(__TightOS__)
   // llvm::sys says "C:\" is absolute, and its parent is "C:" which is relative.
   // This unhelpful behavior seems to have been inherited from boost.
   if (llvm::sys::path::relative_path(Path).empty()) {

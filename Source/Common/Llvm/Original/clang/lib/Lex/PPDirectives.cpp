@@ -2661,7 +2661,7 @@ Preprocessor::ImportAction Preprocessor::HandleHeaderIncludeOrImport(
     StringRef RealPathName = File->getFileEntry().tryGetRealPathName();
     SmallVector<StringRef, 16> Components(llvm::sys::path::begin(Name),
                                           llvm::sys::path::end(Name));
-#if defined(_WIN32) || defined(__TediOS__)
+#if defined(_WIN32) || defined(__TightOS__)
     // -Wnonportable-include-path is designed to diagnose includes using
     // case even on systems with a case-insensitive file system.
     // On Windows, RealPathName always starts with an upper-case drive

@@ -111,14 +111,14 @@ typedef uint_t uint;
 #endif
 
 #if defined(__NetBSD__) || defined(__DragonFly__) || defined(__GNU__) ||       \
-    defined(__MVS__) || defined(__TediOS__)
+    defined(__MVS__) || defined(__TightOS__)
 #define STATVFS_F_FLAG(vfs) (vfs).f_flag
 #else
 #define STATVFS_F_FLAG(vfs) (vfs).f_flags
 #endif
 
-#if defined(__TediOS__)
-// Of the API of TediOS: the whole path of this application.
+#if defined(__TightOS__)
+// Of the API of TightOS: the whole path of this application.
 const char *GetApplicationPath(void);
 #endif
 
@@ -292,7 +292,7 @@ std::string getMainExecutable(const char *argv0, void *MainAddr) {
   // Fall back to the classical detection.
   if (getprogpath(exe_path, argv0))
     return exe_path;
-#elif defined(__TediOS__)
+#elif defined(__TightOS__)
   return GetApplicationPath();
 #elif defined(__OpenBSD__) || defined(__HAIKU__)
   char exe_path[PATH_MAX];
@@ -529,7 +529,7 @@ static bool is_local_impl(struct STATVFS &Vfs) {
 #elif defined(__EMSCRIPTEN__)
   // Emscripten doesn't currently support remote filesystem mounts.
   return true;
-#elif defined(__TediOS__)
+#elif defined(__TightOS__)
   return true;
 #elif defined(__HAIKU__)
   // Haiku doesn't expose this information.
@@ -1627,7 +1627,7 @@ void system_temp_directory(bool ErasedOnReboot, SmallVectorImpl<char> &Result) {
   if (getDarwinConfDir(ErasedOnReboot, Result))
     return;
 
-#if defined(__TediOS__)
+#if defined(__TightOS__)
   // Each application has its own /tmp, so the others need the whole path.
   if (char *Full = ::realpath("/tmp", nullptr)) {
     Result.append(Full, Full + strlen(Full));
