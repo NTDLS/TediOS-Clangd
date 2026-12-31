@@ -1,0 +1,7 @@
+# What is compiled into it, see Documentation/Guide/Resources.md.
+version:
+  number: 23.1.8
+  name: "Clangd"
+  publisher: "NetworkDLS"
+  description: "Helps an editor with C and C++."
+  url: "https://github.com/NTDLS/TediOS-Clangd"
