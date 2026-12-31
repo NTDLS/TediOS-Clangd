@@ -1,7 +1,8 @@
 # TediOS: clangd
 
-clangd, which gives editors in TediOS their completions, errors and definitions, and the parts of LLVM that it is made of. The changes to LLVM are in
-`Source\Common\Llvm\README.txt`.
+clangd, which gives editors in [TediOS](https://github.com/NTDLS/TediOS-System), their completions, errors and definitions, and the parts of LLVM that it is made of.
+
+## Building
 
 This needs the repository `TediOS-System` next to it, or wherever the environment variable `TEDIOS_SYSTEM` says.
 
